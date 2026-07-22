@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Binairo — the whole trick catalog is one projection</title>
+    <meta
+      name="description"
+      content="Binairo (Takuzu) with a line-dictionary solver: fill the grid with black and white circles so no three equal circles touch in a line, every row and column is half black / half white, and no two rows (or columns) repeat. The solver never encodes the human trick catalog — it enumerates, once per size, the dictionary of balanced triple-free binary words, keeps a candidate subset per row and column, and projects: a cell agreed on by every surviving word is decided. Sandwiches, pairs and counting arguments all fall out as shadows of that single projection, and the no-duplicate rule becomes alldifferent over the dictionary. A fewest-candidates search proves every bundled board has exactly one solution."
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Bin<span>airo</span></h1>
+        <p class="sub">
+          Fill the grid with black and white circles: never three equal
+          circles in a row or column, every line <strong>half black, half
+          white</strong>, and no two rows — or columns — alike. Click a cell
+          to cycle black → white → clear.
+        </p>
+      </header>
+
+      <div id="wrap">
+        <svg id="board" aria-label="binairo board"></svg>
+      </div>
+
+      <div class="hud">
+        <span id="status"></span>
+      </div>
+
+      <div class="controls">
+        <label>Board
+          <select id="puzzle"></select>
+        </label>
+        <button id="hint">Hint</button>
+        <button id="solve">Solve</button>
+        <button id="clear">Clear</button>
+      </div>
+
+      <p class="note">
+        The solver never learns the human trick catalog. Instead it
+        enumerates — once per size — the <strong>dictionary</strong> of all
+        binary words that are legal as one line: <em>balanced</em> (half of
+        each color) and <em>triple-free</em>. Each row and each column
+        ranges over that dictionary; propagation keeps, per line, the
+        candidate words matching its decided cells and
+        <strong>projects</strong>: a cell on which every surviving word
+        agrees is decided. The classic techniques are shadows of that single
+        projection — a <em>sandwich</em> 1&#8239;_&#8239;1 forces the 0
+        because every candidate says so, a <em>pair</em> flanks itself for
+        the same reason, and a color at quota flips the rest of its line.
+        The no-duplicate rule becomes <strong>alldifferent over the
+        dictionary</strong>: a word already spent by a finished parallel
+        line is removed from every sibling's candidates — which is exactly
+        the human "don't copy that finished row" move. Run to a fixpoint
+        this is as strong as enumerating each whole line; when it stalls, a
+        search branches on the line with the fewest candidates left and
+        <em>proves</em> every bundled board has a single solution. Boards
+        are authored answer-first — a full grid built row-by-row out of the
+        dictionary, givens greedily deleted while uniqueness survives — so
+        every remaining given is <em>load-bearing</em>.
+      </p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "binairo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Binairo (Takuzu, バイナリーパズル) with a line-dictionary solver: fill the grid with black and white circles so no three equal circles touch in a line, every row and column is half black / half white, and no two rows (or columns) repeat. The solver never learns the human trick catalog — it enumerates, once per size, the dictionary of balanced triple-free binary words, keeps a candidate subset per row and column, and projects: a cell agreed on by every surviving word is decided. Sandwiches, pairs and counting arguments all fall out as shadows of that single projection, and the no-duplicate rule becomes alldifferent over the dictionary. A fewest-candidates search proves every bundled board has exactly one solution. TypeScript, no runtime deps.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "generate": "vite-node tools/generate.mts"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vite-node": "^2.1.5",
+    "vitest": "^2.1.5"
+  },
+  "license": "MIT"
+}
