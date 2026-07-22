@@ -65,3 +65,11 @@ npm run generate  # re-generate the bundled boards
 ## License
 
 MIT
+
+<!-- sen-publish:links -->
+## Links
+
+- 🌐 Demo: https://sen.ltd/portfolio/binairo/
+- 📝 記事: https://qiita.com/sen-ltd/items/e432e6d4405800dd5c51
+- 📝 dev.to: https://dev.to/sendotltd/solving-binairo-with-a-line-dictionary-every-human-trick-is-one-projection-495
+<!-- /sen-publish:links -->
